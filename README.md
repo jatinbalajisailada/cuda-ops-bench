@@ -328,3 +328,8 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
   m.def("preprocess", &preprocess);
 }
 ```
+## 12. Verification (Colab GPU Execution)
+
+![Preprocessing Kernel Verification](references/preprocess_test.png)
+
+* **Correctness check:** Passed `assert torch.allclose(k.preprocess(img), ref)` on CUDA, printing `preprocess OK`.
