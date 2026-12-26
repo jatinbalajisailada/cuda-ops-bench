@@ -1,4 +1,4 @@
-# Preprocessing
+# Preprocessing of Image Pixels and Bechmarking
 
 A fused PyTorch CUDA extension that converts a raw GPU image from interleaved **`H × W × 3` `uint8`** (`0–255`) into a neural-network-ready planar **`3 × H × W` `float32`** (`0.0–1.0`) tensor in a **single GPU pass**.
 
