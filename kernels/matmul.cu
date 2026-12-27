@@ -13,6 +13,7 @@ __global__ void tiled_mat_mul_kernel(const float* A, const float* B, float* C,
 
     int by = blockIdx.y;
     int bx = blockIdx.x;
+
     int ty = threadIdx.y;
     int tx = threadIdx.x;
 
@@ -24,7 +25,9 @@ __global__ void tiled_mat_mul_kernel(const float* A, const float* B, float* C,
     __shared__ float sh_B[TILE_WIDTH][TILE_WIDTH];
 
     float value = 0;
+
     int phases = (N2 + TILE_WIDTH - 1) / TILE_WIDTH;
+
     for (int phase = 0; phase < phases; phase++)
     {
         if ((i < N1) && ((phase * TILE_WIDTH + tx) < N2))
@@ -48,6 +51,7 @@ __global__ void tiled_mat_mul_kernel(const float* A, const float* B, float* C,
 }
 
 torch::Tensor matmul(torch::Tensor a, torch::Tensor b) {
+
     TORCH_CHECK(a.is_cuda() && b.is_cuda(), "inputs must be CUDA tensors");
     TORCH_CHECK(a.dtype() == torch::kFloat32 && b.dtype() == torch::kFloat32,
                 "inputs must be float32");
@@ -56,6 +60,7 @@ torch::Tensor matmul(torch::Tensor a, torch::Tensor b) {
 
     auto x = a.contiguous();
     auto y = b.contiguous();
+    
     int N1 = x.size(0), N2 = x.size(1), N3 = y.size(1);
 
     auto out = torch::empty({N1, N3}, x.options());
